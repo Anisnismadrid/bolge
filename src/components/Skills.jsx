@@ -8,19 +8,26 @@ export const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="text-center p-40 text-white bg-gray-700">
-      <h2 className="text-3xl font-bold mb-8">Skills</h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-10">
-        {skillData.map(skill => (
-          <div key={skill.name} className="relative group">
-            <img src={skill.icon} alt={skill.name} className="mx-auto w-20" />
-            <p className="mt-2">{skill.name}</p>
+    <section id="skills" className="text-center bg-gray-700 text-white p-10 md:p-20 lg:p-40">
+      <h2 className="text-3xl font-bold mb-10">Skills</h2>
 
-            {/* Overlay avec couleur dynamique */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
+        {skillData.map(skill => (
+          <div key={skill.name} className="relative group flex flex-col items-center">
+            <img
+              src={skill.icon}
+              alt={skill.name}
+              className="w-16 sm:w-20 mb-2"
+            />
+            <p className="text-sm sm:text-base">{skill.name}</p>
+
+            {/* Overlay */}
             <div
-              className={`absolute inset-0 flex items-center justify-center ${skill.bgColor} bg-opacity-80 opacity-0 group-hover:opacity-70 transition rounded-full`}
+              className={`absolute top-0 w-16 sm:w-20 h-16 sm:h-20 ${skill.bgColor} 
+              bg-opacity-80 rounded-full opacity-0 group-hover:opacity-80 
+              transition flex items-center justify-center`}
             >
-              <span className={`text-2xl font-bold ${skill.textColor}`}>
+              <span className={`text-lg sm:text-2xl font-bold ${skill.textColor}`}>
                 {skill.percent}
               </span>
             </div>
